@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://vj0dcfdfds3o"]
+
+[ext_resource type="Texture2D" uid="uid://b1mmfkuq5tkc" path="res://assests/UI/main_frame.png" id="1_k8um8"]
+[ext_resource type="Texture2D" uid="uid://bk33s1r3tfkti" path="res://assests/UI/bg.png" id="1_ynupv"]
+[ext_resource type="Texture2D" uid="uid://bk0tcan0r2xtv" path="res://assests/UI/Buttons/new_game.png" id="2_jex3y"]
+[ext_resource type="Texture2D" uid="uid://cxe5cm3glgv4l" path="res://assests/UI/Buttons/continue.png" id="3_744d7"]
+[ext_resource type="Texture2D" uid="uid://drwfru02j7q3e" path="res://assests/UI/Buttons/new_game_pressed.png" id="4_dvisc"]
+[ext_resource type="Texture2D" uid="uid://enxxg5c3gsdj" path="res://assests/UI/Buttons/settings.png" id="4_kl3t2"]
+[ext_resource type="Texture2D" uid="uid://c0kvqx3ooqpx5" path="res://assests/UI/Buttons/new_game_hover.png" id="4_m48tj"]
+[ext_resource type="Texture2D" uid="uid://cd0b8emv6tb5y" path="res://assests/UI/Buttons/exit.png" id="5_ynupv"]
+[ext_resource type="Texture2D" uid="uid://bf2xi0cvl3wl6" path="res://assests/UI/The Secret of Blackwood Manor.png" id="6_744d7"]
+[ext_resource type="Texture2D" uid="uid://dmx8o2qsugpwh" path="res://assests/UI/Buttons/continue_pressed.png" id="7_ab04i"]
+[ext_resource type="Texture2D" uid="uid://oat2glxjeuql" path="res://assests/UI/Antique Gold Fleur-de-Lis Divider.png" id="7_kl3t2"]
+[ext_resource type="Texture2D" uid="uid://peoguj1i7u4x" path="res://assests/UI/Buttons/continue_hover.png" id="8_hys1s"]
+[ext_resource type="Texture2D" uid="uid://cmtq711mbw7wx" path="res://assests/UI/Buttons/settings_pressed.png" id="10_kdsd0"]
+[ext_resource type="Texture2D" uid="uid://dyy7ax3nfcgy7" path="res://assests/UI/Buttons/settings_hover.png" id="11_w0mr3"]
+[ext_resource type="Texture2D" uid="uid://bjp1rsacsqcl3" path="res://assests/UI/Buttons/exit_pressed.png" id="13_ytwc7"]
+[ext_resource type="Texture2D" uid="uid://cya1jfpa8rnwl" path="res://assests/UI/Buttons/exit_hover.png" id="14_0ncoa"]
+
+[ext_resource type="Script" path="res://Scripts/UI/main_menu.gd" id="17_menu"]
+
+[node name="MainMenu" type="Control" unique_id=467381667]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_menu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1979108707]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.050980393, 0.047058824, 1)
+
+[node name="Bg" type="TextureRect" parent="." unique_id=607795378]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_ynupv")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MenuFrame" type="TextureRect" parent="." unique_id=1021294357]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -347.5
+offset_top = -521.25
+offset_right = 347.5
+offset_bottom = 521.25
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_k8um8")
+expand_mode = 1
+
+[node name="MenuContent" type="Control" parent="MenuFrame" unique_id=1849023821]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -103.5
+offset_top = -26.0
+offset_right = 103.5
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NewGameButton" type="TextureButton" parent="MenuFrame/MenuContent" unique_id=1213582514]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.20001
+offset_top = -83.5
+offset_right = 165.19998
+offset_bottom = 26.5
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_jex3y")
+texture_pressed = ExtResource("4_dvisc")
+texture_hover = ExtResource("4_m48tj")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ContinueButton" type="TextureButton" parent="MenuFrame/MenuContent" unique_id=103837388]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.20001
+offset_top = 59.0
+offset_right = 165.19998
+offset_bottom = 169.0
+grow_horizontal = 2
+disabled = true
+texture_normal = ExtResource("3_744d7")
+texture_pressed = ExtResource("7_ab04i")
+texture_hover = ExtResource("8_hys1s")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SettingsButton" type="TextureButton" parent="MenuFrame/MenuContent" unique_id=1920284708]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.20001
+offset_top = 172.0
+offset_right = 165.19998
+offset_bottom = 282.0
+grow_horizontal = 2
+texture_normal = ExtResource("4_kl3t2")
+texture_pressed = ExtResource("10_kdsd0")
+texture_hover = ExtResource("11_w0mr3")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ExitGameButton" type="TextureButton" parent="MenuFrame/MenuContent" unique_id=1696366729]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.20001
+offset_top = 288.0
+offset_right = 165.19998
+offset_bottom = 398.0
+grow_horizontal = 2
+texture_normal = ExtResource("5_ynupv")
+texture_pressed = ExtResource("13_ytwc7")
+texture_hover = ExtResource("14_0ncoa")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TheSecretOfBlackwoodManor" type="Sprite2D" parent="." unique_id=1997072910]
+position = Vector2(963.5, 226.75003)
+scale = Vector2(0.23957156, 0.23957156)
+texture = ExtResource("6_744d7")
+
+[node name="AntiqueGoldFleurDeLisDivider" type="Sprite2D" parent="." unique_id=1739401824]
+position = Vector2(963, 338)
+scale = Vector2(0.17472376, 0.17472376)
+texture = ExtResource("7_kl3t2")
+
+[connection signal="pressed" from="MenuFrame/MenuContent/ExitGameButton" to="." method="_on_exit_game_pressed"]
+[connection signal="pressed" from="MenuFrame/MenuContent/NewGameButton" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="MenuFrame/MenuContent/SettingsButton" to="." method="_on_settings_pressed"]

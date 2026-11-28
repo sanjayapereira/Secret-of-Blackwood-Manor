@@ -11,14 +11,17 @@ config_version=5
 [application]
 
 config/name="The secret of blakwood manor"
-run/main_scene="res://Rooms/bedroom.tscn"
+run/main_scene="uid://ocoycpmo0wq4"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1152
+window/size/window_height_override=648
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [physics]
 
