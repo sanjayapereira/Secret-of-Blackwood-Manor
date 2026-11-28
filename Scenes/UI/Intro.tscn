@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://k85rlhr8bu4y"]
+
+[ext_resource type="Script" uid="uid://d31r2jabm73ag" path="res://Scripts/UI/intro.gd" id="2_intro"]
+[ext_resource type="Texture2D" uid="uid://dftjmlsjkm861" path="res://assests/jail (1).png" id="2_n66p7"]
+
+[node name="Intro" type="Node2D" unique_id=391486821]
+script = ExtResource("2_intro")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1541209293]
+offset_right = 1923.1593
+offset_bottom = 1083.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_n66p7")
