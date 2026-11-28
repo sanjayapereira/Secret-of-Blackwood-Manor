@@ -14,6 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://b88bocqa02anx" path="res://assests/livingroom/portrait.png" id="11_s8sbf"]
 [ext_resource type="Texture2D" uid="uid://daaren86eij2c" path="res://assests/livingroom/cabinet.png" id="12_nrb5j"]
 [ext_resource type="PackedScene" uid="uid://ce3d70ubknbfj" path="res://Scenes/Characters/scene/detective_2d.tscn" id="14_vfpsd"]
+[ext_resource type="Texture2D" uid="uid://qbcey46wsls6" path="res://assests/clock.png" id="15_i5ryb"]
+[ext_resource type="Texture2D" uid="uid://cnhp3iubuxmod" path="res://assests/Dialogue Box.png" id="16_xc3tf"]
+[ext_resource type="Script" uid="uid://b3f2qbxbc5kxw" path="res://Scripts/living_room_interaction.gd" id="17_interaction"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_is08k"]
 texture = ExtResource("1_6sk78")
@@ -484,6 +487,9 @@ size = Vector2(133, 69.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iodse"]
 size = Vector2(48, 75)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_p2aoe"]
+radius = 37.0
+
 [node name="Living room" type="Node2D" unique_id=1983674782]
 
 [node name="BgRom" type="Sprite2D" parent="." unique_id=437074506]
@@ -551,15 +557,21 @@ position = Vector2(817, 389)
 texture = ExtResource("12_nrb5j")
 
 [node name="cabinet2" type="Sprite2D" parent="." unique_id=881455059]
-position = Vector2(1052, 389)
+position = Vector2(175, 253)
+scale = Vector2(1, 1.1395348)
 texture = ExtResource("12_nrb5j")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1203769556]
 position = Vector2(979, 489)
 zoom = Vector2(1.76, 1.76)
 
+[node name="Clock" type="Sprite2D" parent="." unique_id=1538413596]
+position = Vector2(1054, 367.00003)
+scale = Vector2(0.14938098, 0.149381)
+texture = ExtResource("15_i5ryb")
+
 [node name="CharacterBody2D" parent="." unique_id=731199620 instance=ExtResource("14_vfpsd")]
-position = Vector2(1096, 368)
+position = Vector2(744, 357)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1973416033]
 
@@ -618,3 +630,37 @@ shape = SubResource("RectangleShape2D_iodse")
 [node name="CollisionShape2D14" type="CollisionShape2D" parent="StaticBody2D" unique_id=962685852]
 position = Vector2(815, 384)
 shape = SubResource("RectangleShape2D_iodse")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=411089095]
+script = ExtResource("17_interaction")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=957703173]
+position = Vector2(1053, 410)
+shape = SubResource("CircleShape2D_p2aoe")
+
+[node name="TextureRect" type="TextureRect" parent="Area2D" unique_id=88640729]
+visible = false
+offset_left = 465.0
+offset_top = 228.0
+offset_right = 929.9639
+offset_bottom = 430.0
+texture = ExtResource("16_xc3tf")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Area2D/TextureRect" unique_id=662180829]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 82.0
+offset_right = 448.0
+offset_bottom = 162.0
+text = "A broken grandfather clock in Andrew's
+house. This can't be possible!"
+
+[node name="Label" type="Label" parent="Area2D" unique_id=1483390127]
+visible = false
+offset_left = 1084.0
+offset_top = 369.0
+offset_right = 1154.0
+offset_bottom = 406.0
+theme_override_font_sizes/font_size = 24
+text = "Press E"

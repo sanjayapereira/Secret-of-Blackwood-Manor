@@ -34,6 +34,10 @@ func _ready() -> void:
 
 
 func start_bedroom_sequence() -> void:
+	if _timer_label == null:
+		push_error("Countdown HUD was not initialized.")
+		return
+
 	gameplay_active = false
 	_countdown_active = false
 	_time_left = ROUND_DURATION
@@ -85,6 +89,8 @@ func _set_bedroom_overlay_visible(is_visible: bool) -> void:
 
 
 func _update_timer_label() -> void:
+	if _timer_label == null:
+		return
 	var total_seconds := ceili(_time_left)
 	var minutes := floori(float(total_seconds) / 60.0)
 	_timer_label.text = "%02d:%02d" % [minutes, total_seconds % 60]

@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cnhp3iubuxmod" path="res://assests/Dialogue Box.png" id="13_diev0"]
 [ext_resource type="Texture2D" uid="uid://clrpd2ouut3y1" path="res://assests/dinningRoom/small table.png" id="14_nightstand"]
 [ext_resource type="Script" uid="uid://dacffqq6rvhk8" path="res://Scripts/bedroom_sequence.gd" id="15_bedroom_sequence"]
+[ext_resource type="Script" uid="uid://duat704811gq0" path="res://Scripts/bedroom_interaction.gd" id="16_bedroom_interaction"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m2b15"]
 texture = ExtResource("1_o412v")
@@ -334,6 +335,7 @@ Blackwood Manor... let's see what you're hiding"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1034643904]
 audio_bus_override = true
+script = ExtResource("16_bedroom_interaction")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1548703608]
 position = Vector2(779, 318)
@@ -346,5 +348,6 @@ offset_left = 799.0
 offset_top = 263.0
 offset_right = 854.0
 offset_bottom = 286.0
+theme_override_font_sizes/font_size = 24
 text = "Press E"
 visible_characters_behavior = 1
