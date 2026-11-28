@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://ckahmikq87dgm" path="res://assests/attic/trunk.png" id="11_ig2k5"]
 [ext_resource type="Texture2D" uid="uid://dwssp6m3p1ilb" path="res://assests/attic/trunk2.png" id="12_d382i"]
 [ext_resource type="Texture2D" uid="uid://bhpkvpvny3edr" path="res://assests/attic/winodw.png" id="13_a1xey"]
+[ext_resource type="PackedScene" uid="uid://ce3d70ubknbfj" path="res://Scenes/Characters/scene/detective_2d.tscn" id="15_ovn5b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t8553"]
 texture = ExtResource("1_7few1")
@@ -1188,11 +1189,36 @@ texture = ExtResource("3_i7har")
 [sub_resource type="TileSet" id="TileSet_3mrju"]
 sources/0 = SubResource("TileSetAtlasSource_okwqw")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p2aoe"]
+size = Vector2(589, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ovn5b"]
+size = Vector2(103.75, 360.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0obv4"]
+size = Vector2(103.75, 99)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yty18"]
+size = Vector2(106, 71.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3v87c"]
+size = Vector2(60, 71.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r2cb0"]
+size = Vector2(78, 114.875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lf5uc"]
+size = Vector2(78, 115.875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rig1m"]
+size = Vector2(131, 34)
+
 [node name="attic" type="Node2D" unique_id=409330105]
 position = Vector2(429, 431)
 
 [node name="BgRom" type="Sprite2D" parent="." unique_id=1663811952]
-position = Vector2(513, 98)
+position = Vector2(540, 118.99999)
+scale = Vector2(0.8556058, 0.8556057)
 texture = ExtResource("1_ajavi")
 
 [node name="wall2" type="TileMap" parent="." unique_id=430744418]
@@ -1256,4 +1282,49 @@ texture = ExtResource("13_a1xey")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=302773882]
 position = Vector2(517, 97)
-zoom = Vector2(1.15, 1.15)
+zoom = Vector2(1.47, 1.47)
+
+[node name="CharacterBody2D" parent="." unique_id=731199620 instance=ExtResource("15_ovn5b")]
+position = Vector2(493, 179)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1702720675]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1372845659]
+position = Vector2(512.5, -17)
+shape = SubResource("RectangleShape2D_p2aoe")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=914376379]
+position = Vector2(525, 371)
+shape = SubResource("RectangleShape2D_p2aoe")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1657171239]
+position = Vector2(208.875, 163.875)
+shape = SubResource("RectangleShape2D_ovn5b")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1025960384]
+position = Vector2(851, 165)
+shape = SubResource("RectangleShape2D_ovn5b")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=2134303506]
+position = Vector2(787, 194.5)
+shape = SubResource("RectangleShape2D_0obv4")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=691202321]
+position = Vector2(591, 130.125)
+shape = SubResource("RectangleShape2D_yty18")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=1636236328]
+position = Vector2(677, 65)
+shape = SubResource("RectangleShape2D_3v87c")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=1918922875]
+position = Vector2(307, 313)
+shape = SubResource("RectangleShape2D_r2cb0")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" unique_id=1364815677]
+position = Vector2(295, 150.0625)
+shape = SubResource("RectangleShape2D_lf5uc")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" unique_id=824014444]
+position = Vector2(374.5, 22)
+shape = SubResource("RectangleShape2D_rig1m")

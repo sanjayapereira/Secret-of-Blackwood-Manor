@@ -454,6 +454,30 @@ texture = ExtResource("3_ev7g7")
 [sub_resource type="TileSet" id="TileSet_3mrju"]
 sources/0 = SubResource("TileSetAtlasSource_1j082")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lahfe"]
+size = Vector2(508, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8h5a2"]
+size = Vector2(21.5, 146.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_leoxm"]
+size = Vector2(21.5, 244.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_emil7"]
+size = Vector2(46, 102.5625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3ghc"]
+size = Vector2(52, 102.5625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0kw2g"]
+size = Vector2(193, 89)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o8r37"]
+size = Vector2(15, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrxik"]
+size = Vector2(159, 52)
+
 [node name="dining room" type="Node2D" unique_id=1200117543]
 
 [node name="BgRom" type="Sprite2D" parent="." unique_id=1784718926]
@@ -531,3 +555,49 @@ zoom = Vector2(1.585, 1.585)
 
 [node name="CharacterBody2D" parent="." unique_id=731199620 instance=ExtResource("14_8h5a2")]
 position = Vector2(1072, 407)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=862282656]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=366046962]
+position = Vector2(928, 392)
+shape = SubResource("RectangleShape2D_lahfe")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=819724738]
+position = Vector2(946, 640)
+shape = SubResource("RectangleShape2D_lahfe")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1261412353]
+position = Vector2(674, 473)
+shape = SubResource("RectangleShape2D_8h5a2")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1994345294]
+position = Vector2(695, 606)
+shape = SubResource("RectangleShape2D_8h5a2")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1998943380]
+position = Vector2(1163, 663)
+shape = SubResource("RectangleShape2D_8h5a2")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=352570135]
+position = Vector2(1187, 507.875)
+shape = SubResource("RectangleShape2D_leoxm")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=1657781378]
+position = Vector2(834, 394)
+shape = SubResource("RectangleShape2D_emil7")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=659642065]
+position = Vector2(1133, 403.71875)
+shape = SubResource("RectangleShape2D_s3ghc")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" unique_id=1966814272]
+position = Vector2(967, 527)
+shape = SubResource("RectangleShape2D_0kw2g")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="StaticBody2D" unique_id=1871052047]
+position = Vector2(767, 543)
+shape = SubResource("RectangleShape2D_o8r37")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" unique_id=365652132]
+position = Vector2(702, 422)
+shape = SubResource("RectangleShape2D_yrxik")

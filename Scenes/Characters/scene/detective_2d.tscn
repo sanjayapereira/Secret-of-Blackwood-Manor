@@ -363,8 +363,8 @@ animations = [{
 "speed": 4.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p2aoe"]
-size = Vector2(62, 38)
+[sub_resource type="CircleShape2D" id="CircleShape2D_o8r37"]
+radius = 14.008925
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=731199620]
 position = Vector2(-203, -380)
@@ -377,5 +377,5 @@ sprite_frames = SubResource("SpriteFrames_p2aoe")
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=983283346]
-position = Vector2(32, 132)
-shape = SubResource("RectangleShape2D_p2aoe")
+position = Vector2(37, 144.5)
+shape = SubResource("CircleShape2D_o8r37")
