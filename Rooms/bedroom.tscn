@@ -11,7 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://ce3d70ubknbfj" path="res://Scenes/Characters/scene/detective_2d.tscn" id="12_cer0n"]
 [ext_resource type="Texture2D" uid="uid://cksdklp2auk2y" path="res://assests/bedroom/wardrobe.png" id="12_wg413"]
 [ext_resource type="Texture2D" uid="uid://basbgtmc6k65x" path="res://assests/bedroom/table rotated.png" id="13_5a4y0"]
+[ext_resource type="Texture2D" uid="uid://cnhp3iubuxmod" path="res://assests/Dialogue Box.png" id="13_diev0"]
 [ext_resource type="Texture2D" uid="uid://clrpd2ouut3y1" path="res://assests/dinningRoom/small table.png" id="14_nightstand"]
+[ext_resource type="Script" uid="uid://dacffqq6rvhk8" path="res://Scripts/bedroom_sequence.gd" id="15_bedroom_sequence"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m2b15"]
 texture = ExtResource("1_o412v")
@@ -168,6 +170,9 @@ size = Vector2(12, 86.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7elx"]
 size = Vector2(94, 117.25)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57jio"]
+size = Vector2(70, 75.625)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yep8i"]
 size = Vector2(47.5, 23.5625)
 
@@ -177,8 +182,11 @@ size = Vector2(23, 45.5625)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5l16d"]
 size = Vector2(30.25, 60)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_p2aoe"]
+
 [node name="Bedroom" type="Node2D" unique_id=134368766]
 position = Vector2(263, 166)
+script = ExtResource("15_bedroom_sequence")
 
 [node name="BgRom" type="Sprite2D" parent="." unique_id=466671282]
 position = Vector2(665, 361)
@@ -286,6 +294,10 @@ shape = SubResource("RectangleShape2D_dq2mr")
 position = Vector2(655, 364.375)
 shape = SubResource("RectangleShape2D_y7elx")
 
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="StaticBody2D" unique_id=1235857206]
+position = Vector2(840, 281)
+shape = SubResource("RectangleShape2D_57jio")
+
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" unique_id=1929785198]
 position = Vector2(531.25, 474.78125)
 shape = SubResource("RectangleShape2D_yep8i")
@@ -301,3 +313,38 @@ shape = SubResource("RectangleShape2D_5l16d")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=36623658]
 position = Vector2(674, 597)
 shape = SubResource("RectangleShape2D_p2aoe")
+
+[node name="daniel thoughts" type="TextureRect" parent="StaticBody2D" unique_id=110705636 groups=["bedroom_intro_overlay"]]
+offset_left = 99.0
+offset_top = 513.0
+offset_right = 643.6154
+offset_bottom = 690.0
+texture = ExtResource("13_diev0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="StaticBody2D/daniel thoughts" unique_id=1328075540]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 65.0
+offset_right = 526.0
+offset_bottom = 140.0
+text = "A man faces death for a crime he may not
+have committed.
+Blackwood Manor... let's see what you're hiding"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1034643904]
+audio_bus_override = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1548703608]
+position = Vector2(779, 318)
+scale = Vector2(1.495, 1.495)
+shape = SubResource("CircleShape2D_p2aoe")
+
+[node name="Label" type="Label" parent="Area2D" unique_id=463863362]
+visible = false
+offset_left = 799.0
+offset_top = 263.0
+offset_right = 854.0
+offset_bottom = 286.0
+text = "Press E"
+visible_characters_behavior = 1
