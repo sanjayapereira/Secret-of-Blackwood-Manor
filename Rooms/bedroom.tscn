@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cyyhyxl6fwome" path="res://assests/bedroom/lamp.png" id="9_mypif"]
 [ext_resource type="Texture2D" uid="uid://cjqpy1yy6idnw" path="res://assests/bedroom/windows.png" id="10_jmrrn"]
 [ext_resource type="Texture2D" uid="uid://wiqmg6gstvdi" path="res://assests/bedroom/chair2.png" id="11_idwqv"]
+[ext_resource type="PackedScene" uid="uid://ce3d70ubknbfj" path="res://Scenes/Characters/scene/detective_2d.tscn" id="12_cer0n"]
 [ext_resource type="Texture2D" uid="uid://cksdklp2auk2y" path="res://assests/bedroom/wardrobe.png" id="12_wg413"]
 [ext_resource type="Texture2D" uid="uid://basbgtmc6k65x" path="res://assests/bedroom/table rotated.png" id="13_5a4y0"]
 [ext_resource type="Texture2D" uid="uid://clrpd2ouut3y1" path="res://assests/dinningRoom/small table.png" id="14_nightstand"]
@@ -224,3 +225,6 @@ texture = ExtResource("13_5a4y0")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=359890873]
 position = Vector2(672, 368)
 zoom = Vector2(1.67, 1.67)
+
+[node name="CharacterBody2D" parent="." unique_id=731199620 instance=ExtResource("12_cer0n")]
+position = Vector2(750, 309)
