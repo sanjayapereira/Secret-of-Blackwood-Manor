@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://de0xquur3wsv7" path="res://assests/study room/table.png" id="14_7ut2a"]
 [ext_resource type="Texture2D" uid="uid://bs1id0fhpyfct" path="res://assests/study room/openb.png" id="15_xjm0e"]
 [ext_resource type="Texture2D" uid="uid://b7vally4744ut" path="res://assests/study room/book.png" id="16_b6xjo"]
+[ext_resource type="PackedScene" uid="uid://ce3d70ubknbfj" path="res://Scenes/Characters/scene/detective_2d.tscn" id="18_kjd76"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_alwk6"]
 texture = ExtResource("1_8mn6u")
@@ -488,3 +489,6 @@ texture = ExtResource("16_b6xjo")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=553438263]
 position = Vector2(878, 477)
 zoom = Vector2(2.05, 2.05)
+
+[node name="CharacterBody2D" parent="." unique_id=731199620 instance=ExtResource("18_kjd76")]
+position = Vector2(948, 374)
