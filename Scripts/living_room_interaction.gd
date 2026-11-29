@@ -12,6 +12,8 @@ var game_session: Node
 
 func _ready() -> void:
 	game_session = get_tree().root.get_node_or_null("GameSession")
+	if game_session != null:
+		game_session.set("gameplay_active", true)
 	thought_image = get_node_or_null("TextureRect") as TextureRect
 	prompt = get_node_or_null("Label") as Label
 	if thought_image == null or prompt == null:

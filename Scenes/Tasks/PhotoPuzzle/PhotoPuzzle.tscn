@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://c8088eyirsvfg"]
+
+[ext_resource type="Script" uid="uid://cs72ff2nj3kru" path="res://Scenes/Tasks/PhotoPuzzle/photo_puzzle.gd" id="1_d5nxt"]
+[ext_resource type="Texture2D" uid="uid://d0nv8ljh3vwfr" path="res://assests/bedroom/puzzle/Frame.png" id="2_j46hn"]
+[ext_resource type="FontFile" uid="uid://cs0vh63ejcrqu" path="res://assests/bedroom/Awesome.ttf" id="3_xe6vc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_narwm"]
+font = ExtResource("3_xe6vc")
+font_size = 43
+font_color = Color(0.7919991, 0.79199916, 0.7919991, 1)
+
+[node name="PhotoPuzzle" type="Control" unique_id=759339640]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d5nxt")
+
+[node name="PuzzleArea" type="Control" parent="." unique_id=109263527]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PuzzleBackground" type="ColorRect" parent="PuzzleArea" unique_id=456430677]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12941177, 0.09803922, 0.07450981, 1)
+
+[node name="PuzzleFrame" type="TextureRect" parent="PuzzleArea" unique_id=2120754475]
+layout_mode = 0
+offset_left = 591.0
+offset_top = 257.0
+offset_right = 2039.0
+offset_bottom = 1343.0
+scale = Vector2(0.51043427, 0.51043427)
+texture = ExtResource("2_j46hn")
+
+[node name="PuzzlePieces" type="Control" parent="PuzzleArea" unique_id=1003073314]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PhotoBack" type="Control" parent="PuzzleArea" unique_id=1899151345]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 654.0
+offset_top = 315.0
+offset_right = 1273.999
+offset_bottom = 748.31
+
+[node name="Parchment" type="ColorRect" parent="PuzzleArea/PhotoBack" unique_id=847907732]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.32941177, 0.26666668, 0.14901961, 1)
+
+[node name="BackNote" type="Label" parent="PuzzleArea/PhotoBack/Parchment" unique_id=281919314]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_xe6vc")
+text = "\"There was another flower that bloomed.....\"
+"
+label_settings = SubResource("LabelSettings_narwm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="PuzzleArea/PhotoBack/Parchment" unique_id=897280495]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 372.0
+offset_right = 65.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 20
+text = "XII"
