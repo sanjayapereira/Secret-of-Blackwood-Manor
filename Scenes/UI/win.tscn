@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dtl4yodd61lea"]
 
-[ext_resource type="Texture2D" uid="uid://dods6wy186pgi" path="res://assests/dieryanime.png" id="1_b6vlb"]
 [ext_resource type="Texture2D" uid="uid://b873i8h1fujum" path="res://assests/letter and photo.png" id="1_ut70g"]
-[ext_resource type="Script" path="res://Scripts/UI/win_sequence.gd" id="2_win_sequence"]
+[ext_resource type="Script" uid="uid://dekjn26tocxw0" path="res://Scripts/UI/win_sequence.gd" id="2_win_sequence"]
+[ext_resource type="Texture2D" uid="uid://b53f1v8iwb220" path="res://assests/victory.png" id="3_o836s"]
 
 [node name="Win" type="Node2D" unique_id=482572183]
 script = ExtResource("2_win_sequence")
@@ -13,8 +13,7 @@ offset_bottom = 1082.0
 texture = ExtResource("1_ut70g")
 
 [node name="Scene_02" type="TextureRect" parent="." unique_id=1327000984]
-visible = false
 modulate = Color(1, 1, 1, 0)
 offset_right = 1916.0
 offset_bottom = 1068.0
-texture = ExtResource("1_b6vlb")
+texture = ExtResource("3_o836s")

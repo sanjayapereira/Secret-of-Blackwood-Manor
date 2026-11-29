@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dehl41s0aqh1m" path="res://assests/detectiv/wark01.png" id="2_uyce3"]
 [ext_resource type="Texture2D" uid="uid://b7al0i2rep54v" path="res://assests/detectiv/wark.png" id="3_4tcxv"]
 [ext_resource type="Script" uid="uid://bqx3t6q4wdnhp" path="res://Scripts/detective_controller.gd" id="5_controller"]
+[ext_resource type="AudioStream" path="res://assests/walk.wav" id="6_walk_audio"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nw1my"]
 atlas = ExtResource("2_uyce3")
@@ -375,6 +376,10 @@ position = Vector2(29.449587, 91.10081)
 scale = Vector2(0.5554753, 0.5554753)
 sprite_frames = SubResource("SpriteFrames_p2aoe")
 autoplay = "default"
+
+[node name="WalkAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_walk_audio")
+volume_db = -4.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=983283346]
 position = Vector2(37, 144.5)

@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export var move_speed: float = 220.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite2D
+@onready var walk_audio: AudioStreamPlayer = $WalkAudio
 
 var facing_animation: StringName = &"default"
 
@@ -12,6 +13,7 @@ func _physics_process(_delta: float) -> void:
 	if session != null and not bool(session.get("gameplay_active")):
 		velocity = Vector2.ZERO
 		move_and_slide()
+		_stop_walk_audio()
 		return
 
 	var direction := Vector2(
@@ -22,6 +24,10 @@ func _physics_process(_delta: float) -> void:
 		direction = direction.normalized()
 	velocity = direction * move_speed
 	move_and_slide()
+	if direction == Vector2.ZERO:
+		_stop_walk_audio()
+	elif not walk_audio.playing:
+		walk_audio.play()
 
 	if direction == Vector2.ZERO:
 		if sprite.animation != &"default" or not sprite.is_playing():
@@ -39,3 +45,8 @@ func _physics_process(_delta: float) -> void:
 
 	if sprite.animation != facing_animation or not sprite.is_playing():
 		sprite.play(facing_animation)
+
+
+func _stop_walk_audio() -> void:
+	if walk_audio.playing:
+		walk_audio.stop()

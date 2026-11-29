@@ -5,6 +5,7 @@ const SCENE_FADE_SECONDS := 2.0
 const DIARY_READ_SCENE: PackedScene = preload("res://Scenes/Tasks/diery_read.tscn")
 
 @onready var diary_animation: AnimatedSprite2D = $AnimatedSprite2D
+@onready var diary_audio: AudioStreamPlayer2D = $AnimatedSprite2D/AudioStreamPlayer2D
 @onready var prompt: Label = $Label
 
 var reading := false
@@ -13,7 +14,12 @@ var reading := false
 func _ready() -> void:
 	prompt.hide()
 	diary_animation.animation_finished.connect(_on_animation_finished)
+	play_diary()
+
+
+func play_diary() -> void:
 	diary_animation.play(&"default")
+	diary_audio.play()
 
 
 func _on_animation_finished() -> void:

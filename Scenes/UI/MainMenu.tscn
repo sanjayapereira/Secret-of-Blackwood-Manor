@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://dyy7ax3nfcgy7" path="res://assests/UI/Buttons/settings_hover.png" id="11_w0mr3"]
 [ext_resource type="Texture2D" uid="uid://bjp1rsacsqcl3" path="res://assests/UI/Buttons/exit_pressed.png" id="13_ytwc7"]
 [ext_resource type="Texture2D" uid="uid://cya1jfpa8rnwl" path="res://assests/UI/Buttons/exit_hover.png" id="14_0ncoa"]
-
 [ext_resource type="Script" path="res://Scripts/UI/main_menu.gd" id="17_menu"]
 
 [node name="MainMenu" type="Control" unique_id=467381667]

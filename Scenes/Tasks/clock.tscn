@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://tip2ckgnnipy" path="res://assests/clock animation/0012.png" id="12_o0cj3"]
 [ext_resource type="Script" uid="uid://cvxwlstodacrr" path="res://Scripts/clock_animation.gd" id="13_clock_script"]
 [ext_resource type="Texture2D" uid="uid://cnhp3iubuxmod" path="res://assests/Dialogue Box.png" id="14_8n1xy"]
+[ext_resource type="AudioStream" path="res://assests/clock-winding.wav" id="15_clock_winding"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_p2aoe"]
 animations = [{
@@ -66,6 +67,10 @@ script = ExtResource("13_clock_script")
 position = Vector2(981, 545)
 scale = Vector2(1.4365078, 1.4365078)
 sprite_frames = SubResource("SpriteFrames_p2aoe")
+
+[node name="ClockWindingAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_clock_winding")
+volume_db = 0.0
 
 [node name="Label" type="Label" parent="." unique_id=1365547519]
 offset_left = 744.0
