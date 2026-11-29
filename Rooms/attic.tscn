@@ -1217,7 +1217,7 @@ size = Vector2(78, 115.875)
 size = Vector2(131, 34)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lahfe"]
-radius = 26.019224
+radius = 39.812057
 
 [node name="attic" type="Node2D" unique_id=409330105]
 position = Vector2(429, 431)
