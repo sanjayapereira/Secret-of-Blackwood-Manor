@@ -86,10 +86,6 @@ func _solve_locker() -> void:
 
 
 func _open_locker_scene() -> void:
-	var session := get_tree().root.get_node_or_null("GameSession")
-	if session != null:
-		session.set("gameplay_active", false)
-
 	var overlay := CanvasLayer.new()
 	overlay.name = "AtticLockerOverlay"
 	overlay.layer = 10

@@ -109,6 +109,9 @@ func _show_letter() -> void:
 	skip_button.add_theme_font_size_override("font_size", 26)
 	letter_layer.add_child(skip_button)
 	skip_button.pressed.connect(_skip_letter.bind(letter_layer))
+	var session := get_tree().root.get_node_or_null("GameSession")
+	if session != null:
+		session.set("gameplay_active", true)
 	var letter_fade := letter_layer.create_tween()
 	if is_instance_valid(previous_layer):
 		letter_fade.tween_property(previous_layer, "modulate:a", 0.0, 2.0)
