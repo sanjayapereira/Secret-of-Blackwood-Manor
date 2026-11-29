@@ -1,0 +1,69 @@
+{
+  "width": 1448,
+  "height": 1086,
+  "pieces": [
+    {
+      "file": "Piece_01.png",
+      "x": -28,
+      "y": -28,
+      "width": 539,
+      "height": 418
+    },
+    {
+      "file": "Piece_02.png",
+      "x": 455,
+      "y": -28,
+      "width": 539,
+      "height": 418
+    },
+    {
+      "file": "Piece_03.png",
+      "x": 938,
+      "y": -28,
+      "width": 539,
+      "height": 418
+    },
+    {
+      "file": "Piece_04.png",
+      "x": -28,
+      "y": 334,
+      "width": 539,
+      "height": 418
+    },
+    {
+      "file": "Piece_05.png",
+      "x": 455,
+      "y": 334,
+      "width": 539,
+      "height": 418
+    },
+    {
+      "file": "Piece_06.png",
+      "x": 938,
+      "y": 334,
+      "width": 539,
+      "height": 418
+    },
+    {
+      "file": "Piece_07.png",
+      "x": -28,
+      "y": 696,
+      "width": 539,
+      "height": 418
+    },
+    {
+      "file": "Piece_08.png",
+      "x": 455,
+      "y": 696,
+      "width": 539,
+      "height": 418
+    },
+    {
+      "file": "Piece_09.png",
+      "x": 938,
+      "y": 696,
+      "width": 539,
+      "height": 418
+    }
+  ]
+}
