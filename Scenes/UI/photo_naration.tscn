@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b4agm6b1deleh"]
 
 [ext_resource type="Texture2D" uid="uid://j22h0n32qo4m" path="res://assests/photograph (1).png" id="1_k0gxp"]
+[ext_resource type="Texture2D" uid="uid://clwitywkaiiua" path="res://assests/photograph (2).png" id="2_ruajb"]
 
 [node name="PhotoNaration" type="Node2D" unique_id=505517129]
 
@@ -12,4 +13,4 @@ texture = ExtResource("1_k0gxp")
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=1295069294]
 offset_right = 1926.0872
 offset_bottom = 1084.0
-texture = ExtResource("1_k0gxp")
+texture = ExtResource("2_ruajb")
