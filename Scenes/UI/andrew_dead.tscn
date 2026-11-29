@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvhtpf3lkxvr1"]
 
-[ext_resource type="Texture2D" uid="uid://w33ghtkwqnnp" path="res://assests/bg rom.png" id="1_7yqaa"]
 [ext_resource type="Script" uid="uid://cuvxr1ei5vu0v" path="res://Scripts/UI/andrew_dead_menu.gd" id="2_dead_menu"]
+[ext_resource type="Texture2D" uid="uid://b5vuey2eoygp3" path="res://assests/The Truth Remains Buried.png" id="2_j4eds"]
 
 [node name="AndrewDead" type="Node2D" unique_id=603279756]
 script = ExtResource("2_dead_menu")
@@ -9,7 +9,7 @@ script = ExtResource("2_dead_menu")
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1731308844]
 offset_right = 1915.4261
 offset_bottom = 1078.0
-texture = ExtResource("1_7yqaa")
+texture = ExtResource("2_j4eds")
 
 [node name="EndButtons" type="CanvasLayer" parent="." unique_id=239458761]
 layer = 10
