@@ -6,6 +6,7 @@ const TRANSITION_DURATION := 2.0
 const LIVING_ROOM_SCENE = preload("res://Rooms/living_room.tscn")
 
 var gameplay_active := false
+var has_cassette := false
 var _countdown_active := false
 var _elapsed_seconds := 0.0
 var _run_initialized := false
@@ -62,6 +63,8 @@ func start_bedroom_sequence() -> void:
 func reset_run() -> void:
 	_run_initialized = false
 	gameplay_active = false
+	has_cassette = false
+	get_tree().root.set_meta("has_cassette", false)
 	_countdown_active = false
 	_elapsed_seconds = 0.0
 	if _timer_label != null:

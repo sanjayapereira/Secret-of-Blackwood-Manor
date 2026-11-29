@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://bs1id0fhpyfct" path="res://assests/study room/openb.png" id="15_xjm0e"]
 [ext_resource type="Texture2D" uid="uid://b7vally4744ut" path="res://assests/study room/book.png" id="16_b6xjo"]
 [ext_resource type="PackedScene" uid="uid://ce3d70ubknbfj" path="res://Scenes/Characters/scene/detective_2d.tscn" id="18_kjd76"]
+[ext_resource type="Texture2D" uid="uid://cnhp3iubuxmod" path="res://assests/Dialogue Box.png" id="19_k151p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_alwk6"]
 texture = ExtResource("1_8mn6u")
@@ -436,7 +437,7 @@ size = Vector2(27, 74)
 [node name="study room" type="Node2D" unique_id=1400180183]
 
 [node name="BgRom" type="Sprite2D" parent="." unique_id=2090505986]
-position = Vector2(906, 474)
+position = Vector2(879, 477.00003)
 scale = Vector2(0.5705367, 0.5705367)
 texture = ExtResource("1_0jpro")
 
@@ -574,3 +575,16 @@ shape = SubResource("RectangleShape2D_0dwp0")
 [node name="CollisionShape2D12" type="CollisionShape2D" parent="StaticBody2D" unique_id=1626384671]
 position = Vector2(957.5, 431)
 shape = SubResource("RectangleShape2D_mlhwn")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=682339308]
+offset_left = 417.0
+offset_top = 211.0
+offset_right = 998.5385
+offset_bottom = 400.0
+texture = ExtResource("19_k151p")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=500347588]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

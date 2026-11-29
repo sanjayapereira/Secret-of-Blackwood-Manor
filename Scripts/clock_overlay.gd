@@ -3,7 +3,7 @@ extends CanvasLayer
 signal closed
 
 const CLOCK_SCENE = preload("res://Scenes/Tasks/clock.tscn")
-const CLOCK_NARRATION_SCENE = preload("res://Scripts/UI/clock_naration.tscn")
+const CLOCK_NARRATION_SCENE = preload("res://Scenes/UI/clock_naration.tscn")
 const ROOM_BLUR_SHADER = preload("res://Shaders/room_blur.gdshader")
 
 var _clock: Node
