@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://vj0dcfdfds3o"]
 
 [ext_resource type="Texture2D" uid="uid://b1mmfkuq5tkc" path="res://assests/UI/main_frame.png" id="1_k8um8"]
-[ext_resource type="Texture2D" uid="uid://bk33s1r3tfkti" path="res://assests/UI/bg.png" id="1_ynupv"]
 [ext_resource type="Texture2D" uid="uid://bk0tcan0r2xtv" path="res://assests/UI/Buttons/new_game.png" id="2_jex3y"]
-[ext_resource type="Texture2D" uid="uid://bsbv8aukoogik" path="res://assests/menu.png" id="2_ytwc7"]
+[ext_resource type="Texture2D" uid="uid://ci0yibu60tf7y" path="res://assests/menu (1).png" id="2_w0mr3"]
 [ext_resource type="Texture2D" uid="uid://cxe5cm3glgv4l" path="res://assests/UI/Buttons/continue.png" id="3_744d7"]
 [ext_resource type="Texture2D" uid="uid://drwfru02j7q3e" path="res://assests/UI/Buttons/new_game_pressed.png" id="4_dvisc"]
 [ext_resource type="Texture2D" uid="uid://enxxg5c3gsdj" path="res://assests/UI/Buttons/settings.png" id="4_kl3t2"]
@@ -37,26 +36,10 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0627451, 0.050980393, 0.047058824, 1)
 
-[node name="Menu" type="Sprite2D" parent="." unique_id=1279536170]
-position = Vector2(958.00006, 534.5)
-scale = Vector2(1.1435407, 1.1424018)
-texture = ExtResource("2_ytwc7")
-
-[node name="Bg" type="TextureRect" parent="." unique_id=607795378]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -2433.0
-offset_top = -21.0
-offset_right = -2433.0
-offset_bottom = -21.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("1_ynupv")
-expand_mode = 1
-stretch_mode = 6
+[node name="Menu(1)" type="Sprite2D" parent="." unique_id=1759414151]
+position = Vector2(964.25, 538.75)
+scale = Vector2(1.152304, 1.1376195)
+texture = ExtResource("2_w0mr3")
 
 [node name="MenuFrame" type="TextureRect" parent="." unique_id=1021294357]
 layout_mode = 1
