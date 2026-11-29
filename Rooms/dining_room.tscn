@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://d0qywmadfkq8a" path="res://assests/dinningRoom/plate.png" id="11_m60bs"]
 [ext_resource type="Texture2D" uid="uid://v64gqem0oih5" path="res://assests/dinningRoom/table dec.png" id="12_3q5j6"]
 [ext_resource type="PackedScene" uid="uid://ce3d70ubknbfj" path="res://Scenes/Characters/scene/detective_2d.tscn" id="14_8h5a2"]
+[ext_resource type="Texture2D" uid="uid://cnhp3iubuxmod" path="res://assests/Dialogue Box.png" id="15_leoxm"]
+[ext_resource type="Texture2D" uid="uid://bq28kelydhjbs" path="res://assests/radio (1).png" id="16_s3ghc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5qmlp"]
 texture = ExtResource("1_42bhp")
@@ -554,7 +556,7 @@ position = Vector2(949, 500)
 zoom = Vector2(1.585, 1.585)
 
 [node name="CharacterBody2D" parent="." unique_id=731199620 instance=ExtResource("14_8h5a2")]
-position = Vector2(1072, 407)
+position = Vector2(696, 398)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=862282656]
 
@@ -601,3 +603,27 @@ shape = SubResource("RectangleShape2D_o8r37")
 [node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" unique_id=365652132]
 position = Vector2(702, 422)
 shape = SubResource("RectangleShape2D_yrxik")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1856514938]
+offset_left = 371.0
+offset_top = 184.0
+offset_right = 967.9231
+offset_bottom = 378.0
+texture = ExtResource("15_leoxm")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=248390107]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 72.0
+offset_right = 582.0
+offset_bottom = 156.0
+theme_override_font_sizes/font_size = 18
+text = "Andrew usually records every business meeting.
+If he let her go alone, it must have been something
+urgent."
+
+[node name="Radio(1)" type="Sprite2D" parent="." unique_id=875764493]
+position = Vector2(1149, 448)
+scale = Vector2(0.06346144, 0.06346143)
+texture = ExtResource("16_s3ghc")
