@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The secret of blakwood manor"
-run/main_scene="uid://vj0dcfdfds3o"
+run/main_scene="res://Scenes/UI/LoadingScreen.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

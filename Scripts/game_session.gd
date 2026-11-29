@@ -3,7 +3,7 @@ extends Node
 const INTRO_DURATION := 7.0
 const TRANSITION_DURATION := 2.0
 const ANDREW_DEAD_SCENE: PackedScene = preload("res://Scenes/UI/andrew_dead.tscn")
-@export_range(1.0, 3600.0, 1.0) var game_time_limit_seconds := 240.0
+@export_range(1.0, 3600.0, 1.0) var game_time_limit_seconds := 420.0
 
 var gameplay_active := true
 var has_cassette := false
