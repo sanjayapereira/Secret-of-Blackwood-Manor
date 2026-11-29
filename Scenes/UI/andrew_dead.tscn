@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cvhtpf3lkxvr1"]
+
+[ext_resource type="Texture2D" uid="uid://w33ghtkwqnnp" path="res://assests/bg rom.png" id="1_7yqaa"]
+
+[node name="AndrewDead" type="Node2D" unique_id=603279756]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1731308844]
+offset_right = 1915.4261
+offset_bottom = 1078.0
+texture = ExtResource("1_7yqaa")
