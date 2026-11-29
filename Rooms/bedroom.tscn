@@ -184,6 +184,7 @@ size = Vector2(23, 45.5625)
 size = Vector2(30.25, 60)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p2aoe"]
+radius = 19.581604
 
 [node name="Bedroom" type="Node2D" unique_id=134368766]
 position = Vector2(263, 166)
