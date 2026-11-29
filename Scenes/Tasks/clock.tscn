@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://358febxkwm3s"]
+
+[ext_resource type="Texture2D" uid="uid://c3ttf6kagfhwh" path="res://assests/clock animation/0001.png" id="1_qos2v"]
+[ext_resource type="Texture2D" uid="uid://bwnpxcl0jgqre" path="res://assests/clock animation/0002.png" id="2_rjlh5"]
+[ext_resource type="Texture2D" uid="uid://dawt8q4u1p5v0" path="res://assests/clock animation/0003.png" id="3_8n1xy"]
+[ext_resource type="Texture2D" uid="uid://cwmfjd0jpqd8q" path="res://assests/clock animation/0004.png" id="4_esmgx"]
+[ext_resource type="Texture2D" uid="uid://cq4cnl75or4gp" path="res://assests/clock animation/0005.png" id="5_3xjpg"]
+[ext_resource type="Texture2D" uid="uid://cikcigqoqpf57" path="res://assests/clock animation/0006.png" id="6_g7w1s"]
+[ext_resource type="Texture2D" uid="uid://cuy0fphvtwfrl" path="res://assests/clock animation/0007.png" id="7_3y8nu"]
+[ext_resource type="Texture2D" uid="uid://b0oarvqbi23fj" path="res://assests/clock animation/0008.png" id="8_jyvhi"]
+[ext_resource type="Texture2D" uid="uid://bxnk0dm5wcsjw" path="res://assests/clock animation/0009.png" id="9_tybkk"]
+[ext_resource type="Texture2D" uid="uid://cqtv07jbfg80g" path="res://assests/clock animation/0010.png" id="10_hm1dy"]
+[ext_resource type="Texture2D" uid="uid://copdf1n2ixjau" path="res://assests/clock animation/0011.png" id="11_b5ewr"]
+[ext_resource type="Texture2D" uid="uid://tip2ckgnnipy" path="res://assests/clock animation/0012.png" id="12_o0cj3"]
+[ext_resource type="Script" uid="uid://cvxwlstodacrr" path="res://Scripts/clock_animation.gd" id="13_clock_script"]
+[ext_resource type="Texture2D" uid="uid://cnhp3iubuxmod" path="res://assests/Dialogue Box.png" id="14_8n1xy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p2aoe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qos2v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rjlh5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8n1xy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_esmgx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3xjpg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_g7w1s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3y8nu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_jyvhi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_tybkk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hm1dy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_b5ewr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_o0cj3")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Clock" type="Node2D" unique_id=343379514]
+script = ExtResource("13_clock_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1451339335]
+position = Vector2(981, 545)
+scale = Vector2(1.4365078, 1.4365078)
+sprite_frames = SubResource("SpriteFrames_p2aoe")
+
+[node name="Label" type="Label" parent="." unique_id=1365547519]
+offset_left = 744.0
+offset_top = 380.0
+offset_right = 885.0
+offset_bottom = 468.0
+theme_override_font_sizes/font_size = 34
+text = "Press F
+"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2101254579]
+offset_left = 49.0
+offset_top = 828.0
+offset_right = 845.9231
+offset_bottom = 1087.0
+texture = ExtResource("14_8n1xy")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=826343527]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 125.0
+offset_right = 723.0
+offset_bottom = 211.0
+theme_override_font_sizes/font_size = 30
+text = "Oh, good! I can easily remake it!"

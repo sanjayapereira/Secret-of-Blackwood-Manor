@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://qwrkres0iq0n"]
+
+[ext_resource type="Texture2D" uid="uid://blsh5s5v24gwx" path="res://assests/radio.png" id="1_gsw8l"]
+
+[node name="RedioNaration" type="Node2D" unique_id=189735859]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1700532641]
+offset_right = 1916.5891
+offset_bottom = 1080.0
+texture = ExtResource("1_gsw8l")
