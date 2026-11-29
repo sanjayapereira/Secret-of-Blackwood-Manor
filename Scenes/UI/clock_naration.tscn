@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bt0eq3jsbf0uv"]
 
 [ext_resource type="Script" uid="uid://cpw1rjsyxxcie" path="res://Scripts/clock_narration_transition.gd" id="1_2rnpm"]
-[ext_resource type="Texture2D" uid="uid://fh7syihk3qe3" path="res://assests/The Mystery of the Grand Clock.png" id="2_dn10f"]
+[ext_resource type="Texture2D" uid="uid://nan1g6pv2vdk" path="res://Scenes/UI/grandfather.png" id="2_2rnpm"]
 
 [node name="ClockNaration" type="Node2D" unique_id=187196882]
 script = ExtResource("1_2rnpm")
@@ -10,4 +10,4 @@ script = ExtResource("1_2rnpm")
 offset_top = -4.0
 offset_right = 1922.0
 offset_bottom = 1082.0
-texture = ExtResource("2_dn10f")
+texture = ExtResource("2_2rnpm")
