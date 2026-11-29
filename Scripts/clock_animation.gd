@@ -2,6 +2,7 @@ extends Node2D
 
 signal three_plays_finished
 
+const LABEL_FADER = preload("res://Scripts/label_fader.gd")
 const MAX_PLAYS := 3
 
 @onready var clock_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -20,7 +21,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _play_once() -> void:
 	is_animating = true
-	prompt.hide()
+	LABEL_FADER.hide_slowly(prompt)
 	clock_sprite.stop()
 	clock_sprite.frame = 0
 	clock_sprite.play(&"default")
@@ -31,5 +32,5 @@ func _play_once() -> void:
 		is_animating = false
 		three_plays_finished.emit()
 		return
-	prompt.show()
+	LABEL_FADER.show_now(prompt)
 	is_animating = false

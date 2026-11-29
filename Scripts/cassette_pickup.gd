@@ -1,6 +1,7 @@
 extends Area2D
 
 const GAME_SESSION_SCRIPT = preload("res://Scripts/game_session.gd")
+const LABEL_FADER = preload("res://Scripts/label_fader.gd")
 
 @export var cassette_visual_path: NodePath = ^"../Casette"
 
@@ -9,6 +10,7 @@ const GAME_SESSION_SCRIPT = preload("res://Scripts/game_session.gd")
 
 var detective_nearby := false
 var game_session: Node
+var cassette_collected := false
 
 
 func _ready() -> void:
@@ -26,44 +28,46 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
-	if _cassette_already_collected():
+	cassette_collected = _cassette_already_collected()
+	if cassette_collected:
 		_hide_cassette()
 
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and prompt != null:
 		detective_nearby = true
-		prompt.show()
+		LABEL_FADER.show_now(prompt)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D and prompt != null:
 		detective_nearby = false
-		prompt.hide()
+		LABEL_FADER.hide_slowly(prompt)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not detective_nearby or not event.is_action_pressed("interact"):
 		return
-	if game_session == null or bool(game_session.get("has_cassette")):
+	if cassette_collected or game_session == null or bool(game_session.get("has_cassette")):
 		return
 
 	get_viewport().set_input_as_handled()
+	cassette_collected = true
 	game_session.set("has_cassette", true)
 	get_tree().root.set_meta("has_cassette", true)
 	_hide_cassette()
 	prompt.text = "Cassette collected!"
-	prompt.show()
+	LABEL_FADER.show_now(prompt)
 	await get_tree().create_timer(1.5).timeout
 	if is_instance_valid(prompt):
-		prompt.hide()
+		LABEL_FADER.hide_slowly(prompt)
 
 
 func _hide_cassette() -> void:
 	if cassette_visual != null:
 		cassette_visual.hide()
 	if prompt != null:
-		prompt.hide()
+		LABEL_FADER.hide_slowly(prompt)
 	monitoring = false
 	monitorable = false
 

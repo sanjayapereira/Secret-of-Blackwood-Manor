@@ -1,6 +1,7 @@
 extends Area2D
 
 const GAME_SESSION_SCRIPT = preload("res://Scripts/game_session.gd")
+const LABEL_FADER = preload("res://Scripts/label_fader.gd")
 const ANDREW_RECORDING: AudioStream = preload("res://assests/androw_record.mp3")
 const RADIO_NARRATION_SCENE = preload("res://Scenes/UI/redio_naration.tscn")
 const STUDY_ROOM_SCENE: PackedScene = preload("res://Rooms/study_room.tscn")
@@ -9,6 +10,7 @@ const NARRATION_FADE_SECONDS := 2.0
 const NARRATION_HOLD_SECONDS := 10.0
 
 @onready var prompt: Label = get_node_or_null("Prompt") as Label
+@onready var cassette_visual: CanvasItem = get_node_or_null("../Casette") as CanvasItem
 
 var detective_nearby := false
 var audio_player: AudioStreamPlayer
@@ -39,13 +41,13 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and prompt != null:
 		detective_nearby = true
-		prompt.show()
+		LABEL_FADER.show_now(prompt)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D and prompt != null:
 		detective_nearby = false
-		prompt.hide()
+		LABEL_FADER.hide_slowly(prompt)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -75,6 +77,8 @@ func _on_recording_finished() -> void:
 		return
 
 	narration_shown = true
+	if is_instance_valid(prompt):
+		LABEL_FADER.hide_slowly(prompt)
 	var narration_layer := CanvasLayer.new()
 	narration_layer.name = "RadioNarrationOverlay"
 	narration_layer.layer = 20
@@ -116,5 +120,10 @@ func _cassette_has_been_collected() -> bool:
 	var current_scene := get_tree().current_scene
 	if current_scene == null:
 		return false
-	var cassette_visual := current_scene.find_child("Casette", true, false) as CanvasItem
-	return cassette_visual != null and not cassette_visual.visible
+	var pickup := current_scene.find_child("casset", true, false)
+	if pickup != null and bool(pickup.get("cassette_collected")):
+		return true
+	if cassette_visual != null and not cassette_visual.visible:
+		return true
+	var scene_cassette := current_scene.find_child("Casette", true, false) as CanvasItem
+	return scene_cassette != null and not scene_cassette.visible

@@ -1,6 +1,7 @@
 extends Area2D
 
 const CLOCK_OVERLAY_SCRIPT = preload("res://Scripts/clock_overlay.gd")
+const LABEL_FADER = preload("res://Scripts/label_fader.gd")
 
 var thought_image: TextureRect
 var prompt: Label
@@ -27,14 +28,14 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and is_instance_valid(thought_image) and is_instance_valid(prompt):
 		detective_nearby = true
 		thought_image.show()
-		prompt.show()
+		LABEL_FADER.show_now(prompt)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D and is_instance_valid(thought_image) and is_instance_valid(prompt):
 		detective_nearby = false
 		thought_image.hide()
-		prompt.hide()
+		LABEL_FADER.hide_slowly(prompt)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -46,7 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _open_clock_overlay() -> void:
 	clock_is_open = true
 	thought_image.hide()
-	prompt.hide()
+	LABEL_FADER.hide_slowly(prompt)
 
 	var can_resume_gameplay := game_session != null and bool(game_session.get("gameplay_active"))
 	if game_session != null:
@@ -63,4 +64,4 @@ func _on_clock_overlay_closed(can_resume_gameplay: bool) -> void:
 		game_session.set("gameplay_active", true)
 	if detective_nearby:
 		thought_image.show()
-		prompt.show()
+		LABEL_FADER.show_now(prompt)
