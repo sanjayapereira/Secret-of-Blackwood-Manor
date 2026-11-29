@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dvsmh5paavtem"]
+
+[ext_resource type="Texture2D" uid="uid://bt7omt6utfq3e" path="res://assests/Tear-Stained Diary.png" id="1_clf2i"]
+[ext_resource type="Texture2D" uid="uid://xt5vheg5anpr" path="res://assests/The Detective’s Diary Mystery.png" id="2_u4rn8"]
+[ext_resource type="Script" uid="uid://hp8ct60xojjr" path="res://Scripts/diery_read_interaction.gd" id="3_read_script"]
+
+[node name="DieryRead" type="Node2D" unique_id=964295564]
+script = ExtResource("3_read_script")
+
+[node name="read_book" type="TextureRect" parent="." unique_id=577774226]
+offset_left = 614.0
+offset_top = 16.0
+offset_right = 1315.0
+offset_bottom = 1067.5
+texture = ExtResource("1_clf2i")
+expand_mode = 1
+
+[node name="diery naration" type="TextureRect" parent="." unique_id=954013167]
+visible = false
+offset_right = 1915.4261
+offset_bottom = 1078.0
+texture = ExtResource("2_u4rn8")

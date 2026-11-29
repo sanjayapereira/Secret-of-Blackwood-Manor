@@ -1,5 +1,7 @@
 extends Area2D
 
+const LABEL_FADER = preload("res://Scripts/label_fader.gd")
+
 var prompt: Label
 
 
@@ -18,9 +20,9 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and is_instance_valid(prompt):
-		prompt.show()
+		LABEL_FADER.show_now(prompt)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D and is_instance_valid(prompt):
-		prompt.hide()
+		LABEL_FADER.hide_slowly(prompt)

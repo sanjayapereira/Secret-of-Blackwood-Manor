@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dyhmbys5b8c15"]
+
+[ext_resource type="Texture2D" uid="uid://dods6wy186pgi" path="res://assests/dieryanime.png" id="1_83mnk"]
+[ext_resource type="Script" uid="uid://pel6pw0urh56" path="res://Scripts/diery_interaction.gd" id="3_diary_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m78m"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(0, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nx41x"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(384, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyept"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(768, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vo8h1"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(1152, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8nv8"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(0, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8ni8"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(384, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwhu3"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(768, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0oqh"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(1152, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvu75"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(0, 682, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w36q"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(384, 682, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqlc6"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(768, 682, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10deo"]
+atlas = ExtResource("1_83mnk")
+region = Rect2(1152, 682, 384, 341)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lahfe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2m78m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nx41x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xyept")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vo8h1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8nv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8ni8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwhu3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0oqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvu75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7w36q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqlc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10deo")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Diery" type="Node2D" unique_id=1916094149]
+script = ExtResource("3_diary_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1523398677]
+position = Vector2(992.60693, 530.5)
+scale = Vector2(2.7888567, 2.7888565)
+sprite_frames = SubResource("SpriteFrames_lahfe")
+
+[node name="Label" type="Label" parent="." unique_id=175542201]
+visible = false
+offset_left = 723.0
+offset_top = 525.0
+offset_right = 1027.0
+offset_bottom = 582.0
+theme_override_font_sizes/font_size = 41
+text = "Press E to read "
