@@ -4,11 +4,6 @@ const INTRO_SCENE = preload("res://Scenes/UI/Intro.tscn")
 const SETTINGS_MENU = "res://Scenes/UI/SettingsMenu.tscn"
 
 
-func _ready() -> void:
-	var session := get_tree().root.get_node_or_null("GameSession")
-	if session.has_method("ensure_background_music_playing"):
-		session.call("ensure_background_music_playing")
-
 func _on_new_game_pressed() -> void:
 	var session := get_tree().root.get_node_or_null("GameSession")
 	if session != null:

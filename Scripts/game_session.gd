@@ -3,7 +3,6 @@ extends Node
 const INTRO_DURATION := 7.0
 const TRANSITION_DURATION := 2.0
 const ANDREW_DEAD_SCENE: PackedScene = preload("res://Scenes/UI/andrew_dead.tscn")
-const BACKGROUND_MUSIC: AudioStream = preload("res://assests/background.wav")
 @export_range(1.0, 3600.0, 1.0) var game_time_limit_seconds := 240.0
 
 var gameplay_active := true
@@ -13,20 +12,9 @@ var _timer_running := false
 var _time_remaining := 0.0
 var _timer_label: Label
 var _timeout_transition_started := false
-var _background_music: AudioStreamPlayer
 
 
 func _ready() -> void:
-	# GameSession is kept under the scene tree root, so this music continues
-	# through every scene change, including the main menu and ending screens.
-	_background_music = AudioStreamPlayer.new()
-	_background_music.name = "BackgroundMusic"
-	_background_music.stream = BACKGROUND_MUSIC
-	_background_music.volume_db = -3.0
-	_background_music.bus = "Master"
-	get_tree().root.add_child(_background_music)
-	_background_music.play()
-
 	var hud := CanvasLayer.new()
 	hud.name = "GameTimerHud"
 	hud.layer = 100
@@ -48,20 +36,6 @@ func _ready() -> void:
 	_timer_label.add_theme_constant_override("outline_size", 5)
 	_timer_label.hide()
 	hud.add_child(_timer_label)
-
-
-func ensure_background_music_playing() -> void:
-	if _background_music == null or not is_instance_valid(_background_music):
-		_background_music = get_tree().root.get_node_or_null("BackgroundMusic") as AudioStreamPlayer
-	if _background_music == null:
-		_background_music = AudioStreamPlayer.new()
-		_background_music.name = "BackgroundMusic"
-		_background_music.stream = BACKGROUND_MUSIC
-		_background_music.volume_db = -3.0
-		_background_music.bus = "Master"
-		get_tree().root.add_child(_background_music)
-	if not _background_music.playing:
-		_background_music.play()
 
 
 func start_bedroom_sequence() -> void:
