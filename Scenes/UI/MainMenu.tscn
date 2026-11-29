@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b1mmfkuq5tkc" path="res://assests/UI/main_frame.png" id="1_k8um8"]
 [ext_resource type="Texture2D" uid="uid://bk33s1r3tfkti" path="res://assests/UI/bg.png" id="1_ynupv"]
 [ext_resource type="Texture2D" uid="uid://bk0tcan0r2xtv" path="res://assests/UI/Buttons/new_game.png" id="2_jex3y"]
+[ext_resource type="Texture2D" uid="uid://bsbv8aukoogik" path="res://assests/menu.png" id="2_ytwc7"]
 [ext_resource type="Texture2D" uid="uid://cxe5cm3glgv4l" path="res://assests/UI/Buttons/continue.png" id="3_744d7"]
 [ext_resource type="Texture2D" uid="uid://drwfru02j7q3e" path="res://assests/UI/Buttons/new_game_pressed.png" id="4_dvisc"]
 [ext_resource type="Texture2D" uid="uid://enxxg5c3gsdj" path="res://assests/UI/Buttons/settings.png" id="4_kl3t2"]
@@ -16,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dyy7ax3nfcgy7" path="res://assests/UI/Buttons/settings_hover.png" id="11_w0mr3"]
 [ext_resource type="Texture2D" uid="uid://bjp1rsacsqcl3" path="res://assests/UI/Buttons/exit_pressed.png" id="13_ytwc7"]
 [ext_resource type="Texture2D" uid="uid://cya1jfpa8rnwl" path="res://assests/UI/Buttons/exit_hover.png" id="14_0ncoa"]
-[ext_resource type="Script" path="res://Scripts/UI/main_menu.gd" id="17_menu"]
+[ext_resource type="Script" uid="uid://bs5woroq5iu2p" path="res://Scripts/UI/main_menu.gd" id="17_menu"]
 
 [node name="MainMenu" type="Control" unique_id=467381667]
 layout_mode = 3
@@ -36,11 +37,20 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0627451, 0.050980393, 0.047058824, 1)
 
+[node name="Menu" type="Sprite2D" parent="." unique_id=1279536170]
+position = Vector2(958.00006, 534.5)
+scale = Vector2(1.1435407, 1.1424018)
+texture = ExtResource("2_ytwc7")
+
 [node name="Bg" type="TextureRect" parent="." unique_id=607795378]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -2433.0
+offset_top = -21.0
+offset_right = -2433.0
+offset_bottom = -21.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -156,6 +166,6 @@ position = Vector2(963, 338)
 scale = Vector2(0.17472376, 0.17472376)
 texture = ExtResource("7_kl3t2")
 
-[connection signal="pressed" from="MenuFrame/MenuContent/ExitGameButton" to="." method="_on_exit_game_pressed"]
 [connection signal="pressed" from="MenuFrame/MenuContent/NewGameButton" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="MenuFrame/MenuContent/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MenuFrame/MenuContent/ExitGameButton" to="." method="_on_exit_game_pressed"]

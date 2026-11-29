@@ -4,6 +4,7 @@ const CORRECT_CODE := "0812"
 const LETTER_SCENE: PackedScene = preload("res://Scenes/UI/letter_read.tscn")
 
 @onready var locker_animation: AnimatedSprite2D = $AnimatedSprite2D
+@onready var combination_lock_audio: AudioStreamPlayer = $CombinationLockAudio
 @onready var solve_hint: TextureRect = $hintToSolve
 @onready var code_display: Label = $CodeDisplay
 @onready var submit_button: Button = $SubmitButton
@@ -74,6 +75,8 @@ func _submit_code() -> void:
 		session.call("stop_game_timer")
 	locker_animation.stop()
 	locker_animation.frame = 0
+	combination_lock_audio.stop()
+	combination_lock_audio.play()
 	locker_animation.play(&"default")
 	var animation_seconds := float(locker_animation.sprite_frames.get_frame_count(&"default")) / locker_animation.sprite_frames.get_animation_speed(&"default")
 	await get_tree().create_timer(animation_seconds).timeout

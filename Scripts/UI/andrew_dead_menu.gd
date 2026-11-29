@@ -7,6 +7,11 @@ const MAIN_MENU_SCENE: PackedScene = preload("res://Scenes/UI/MainMenu.tscn")
 
 
 func _ready() -> void:
+	$EndButtons.layer = 128
+	replay_button.mouse_filter = Control.MOUSE_FILTER_STOP
+	exit_button.mouse_filter = Control.MOUSE_FILTER_STOP
+	replay_button.focus_mode = Control.FOCUS_ALL
+	exit_button.focus_mode = Control.FOCUS_ALL
 	replay_button.pressed.connect(_on_replay_pressed)
 	exit_button.pressed.connect(_on_exit_pressed)
 

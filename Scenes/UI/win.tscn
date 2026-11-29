@@ -8,11 +8,13 @@
 script = ExtResource("2_win_sequence")
 
 [node name="scene_o1" type="TextureRect" parent="." unique_id=654348014]
+mouse_filter = 2
 offset_right = 1922.0
 offset_bottom = 1082.0
 texture = ExtResource("1_ut70g")
 
 [node name="Scene_02" type="TextureRect" parent="." unique_id=1327000984]
+mouse_filter = 2
 modulate = Color(1, 1, 1, 0)
 offset_right = 1916.0
 offset_bottom = 1068.0

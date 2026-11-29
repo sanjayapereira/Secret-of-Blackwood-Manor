@@ -25,11 +25,14 @@ func _ready() -> void:
 func _add_end_buttons() -> void:
 	var button_layer := CanvasLayer.new()
 	button_layer.name = "WinEndButtons"
-	button_layer.layer = 10
+	button_layer.layer = 128
 	add_child(button_layer)
 	var replay := Button.new()
 	replay.name = "ReplayButton"
 	replay.text = "REPLAY"
+	replay.mouse_filter = Control.MOUSE_FILTER_STOP
+	replay.focus_mode = Control.FOCUS_ALL
+	replay.z_index = 100
 	replay.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	replay.offset_left = -180.0
 	replay.offset_top = -110.0
@@ -40,6 +43,9 @@ func _add_end_buttons() -> void:
 	var exit := Button.new()
 	exit.name = "ExitButton"
 	exit.text = "EXIT"
+	exit.mouse_filter = Control.MOUSE_FILTER_STOP
+	exit.focus_mode = Control.FOCUS_ALL
+	exit.z_index = 100
 	exit.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	exit.offset_left = 20.0
 	exit.offset_top = -110.0
