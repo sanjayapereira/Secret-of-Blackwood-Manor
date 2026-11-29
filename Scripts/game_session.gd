@@ -2,6 +2,7 @@ extends Node
 
 const INTRO_DURATION := 7.0
 const TRANSITION_DURATION := 2.0
+const ANDREW_DEAD_SCENE: PackedScene = preload("res://Scenes/UI/andrew_dead.tscn")
 @export_range(1.0, 3600.0, 1.0) var game_time_limit_seconds := 240.0
 
 var gameplay_active := true
@@ -10,6 +11,7 @@ var _run_initialized := false
 var _timer_running := false
 var _time_remaining := 0.0
 var _timer_label: Label
+var _timeout_transition_started := false
 
 
 func _ready() -> void:
@@ -56,11 +58,18 @@ func reset_run() -> void:
 	gameplay_active = false
 	has_cassette = false
 	_timer_running = false
+	_timeout_transition_started = false
 	_time_remaining = game_time_limit_seconds
 	_update_timer_label()
 	if _timer_label != null:
 		_timer_label.hide()
 	get_tree().root.set_meta("has_cassette", false)
+
+
+func stop_game_timer() -> void:
+	_timer_running = false
+	if _timer_label != null:
+		_timer_label.hide()
 
 
 func _process(delta: float) -> void:
@@ -70,6 +79,11 @@ func _process(delta: float) -> void:
 	_update_timer_label()
 	if _time_remaining <= 0.0:
 		_timer_running = false
+		gameplay_active = false
+		_timer_label.hide()
+		if not _timeout_transition_started:
+			_timeout_transition_started = true
+			_show_andrew_dead_scene()
 
 
 func _start_game_timer() -> void:
@@ -87,6 +101,38 @@ func _update_timer_label() -> void:
 	var minutes := floori(float(total_seconds) / 60.0)
 	var seconds := total_seconds % 60
 	_timer_label.text = "%02d:%02d" % [minutes, seconds]
+
+
+func _show_andrew_dead_scene() -> void:
+	var scene_tree := get_tree()
+	var transition_layer := CanvasLayer.new()
+	transition_layer.name = "TimeoutTransition"
+	transition_layer.layer = 200
+	var cover := ColorRect.new()
+	cover.name = "TimeoutFade"
+	cover.color = Color.BLACK
+	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	transition_layer.add_child(cover)
+	scene_tree.root.add_child(transition_layer)
+	# Timeout overrides every active room and any root-level UI overlays.
+	for child in scene_tree.root.get_children():
+		if child is CanvasLayer and child != transition_layer and child.name != "GameTimerHud":
+			child.queue_free()
+	await scene_tree.process_frame
+	var result := scene_tree.change_scene_to_packed(ANDREW_DEAD_SCENE)
+	if result != OK:
+		transition_layer.queue_free()
+		push_error("Could not load res://Scenes/UI/andrew_dead.tscn when time expired.")
+		return
+	await scene_tree.process_frame
+	var dead_scene := scene_tree.current_scene as CanvasItem
+	if dead_scene != null:
+		dead_scene.modulate.a = 0.0
+		var fade_in := cover.create_tween()
+		fade_in.tween_property(dead_scene, "modulate:a", 1.0, TRANSITION_DURATION)
+		fade_in.parallel().tween_property(cover, "color:a", 0.0, TRANSITION_DURATION)
+		await fade_in.finished
+	transition_layer.queue_free()
 
 
 func _set_bedroom_overlay_visible(is_visible: bool) -> void:

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cvhtpf3lkxvr1"]
+
+[ext_resource type="Texture2D" uid="uid://w33ghtkwqnnp" path="res://assests/bg rom.png" id="1_7yqaa"]
+[ext_resource type="Script" uid="uid://cuvxr1ei5vu0v" path="res://Scripts/UI/andrew_dead_menu.gd" id="2_dead_menu"]
+
+[node name="AndrewDead" type="Node2D" unique_id=603279756]
+script = ExtResource("2_dead_menu")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1731308844]
+offset_right = 1915.4261
+offset_bottom = 1078.0
+texture = ExtResource("1_7yqaa")
+
+[node name="EndButtons" type="CanvasLayer" parent="." unique_id=239458761]
+layer = 10
+
+[node name="ReplayButton" type="Button" parent="EndButtons" unique_id=239458762]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -110.0
+offset_right = -20.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 28
+text = "REPLAY"
+
+[node name="ExitButton" type="Button" parent="EndButtons" unique_id=239458763]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -110.0
+offset_right = 180.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 28
+text = "EXIT"

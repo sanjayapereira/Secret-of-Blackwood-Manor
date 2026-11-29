@@ -2,7 +2,6 @@ extends Node2D
 
 const CORRECT_CODE := "0812"
 const LETTER_SCENE: PackedScene = preload("res://Scenes/UI/letter_read.tscn")
-const ATTIC_SCENE: PackedScene = preload("res://Rooms/attic.tscn")
 
 @onready var locker_animation: AnimatedSprite2D = $AnimatedSprite2D
 @onready var solve_hint: TextureRect = $hintToSolve
@@ -23,6 +22,9 @@ func _ready() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if code_submitted or not (event is InputEventKey):
+		return
+	var session := get_tree().root.get_node_or_null("GameSession")
+	if session != null and not bool(session.get("gameplay_active")):
 		return
 	if not event.pressed or event.echo:
 		return
@@ -45,6 +47,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _submit_code() -> void:
 	if code_submitted:
 		return
+	var session := get_tree().root.get_node_or_null("GameSession")
+	if session != null and not bool(session.get("gameplay_active")):
+		return
 	if entered_code.length() != 4:
 		code_display.text = " ENTER 4 DIGITS "
 		await get_tree().create_timer(1.0).timeout
@@ -65,6 +70,8 @@ func _submit_code() -> void:
 	code_submitted = true
 	code_display.text = _format_code(entered_code)
 	submit_button.disabled = true
+	if session != null:
+		session.call("stop_game_timer")
 	locker_animation.stop()
 	locker_animation.frame = 0
 	locker_animation.play(&"default")
@@ -94,21 +101,6 @@ func _show_letter() -> void:
 		return
 	letter.modulate.a = 0.0
 	letter_layer.add_child(letter)
-	var skip_button := Button.new()
-	skip_button.name = "SkipLetterButton"
-	skip_button.text = "SKIP"
-	skip_button.size = Vector2(180.0, 64.0)
-	skip_button.anchor_left = 1.0
-	skip_button.anchor_top = 1.0
-	skip_button.anchor_right = 1.0
-	skip_button.anchor_bottom = 1.0
-	skip_button.offset_left = -220.0
-	skip_button.offset_top = -100.0
-	skip_button.offset_right = -40.0
-	skip_button.offset_bottom = -36.0
-	skip_button.add_theme_font_size_override("font_size", 26)
-	letter_layer.add_child(skip_button)
-	skip_button.pressed.connect(_skip_letter.bind(letter_layer))
 	var session := get_tree().root.get_node_or_null("GameSession")
 	if session != null:
 		session.set("gameplay_active", true)
@@ -120,39 +112,6 @@ func _show_letter() -> void:
 	if is_instance_valid(previous_layer):
 		previous_layer.queue_free()
 	queue_free()
-
-
-func _skip_letter(overlay: CanvasLayer) -> void:
-	if not is_instance_valid(overlay):
-		return
-	var session := get_tree().root.get_node_or_null("GameSession")
-	if session != null:
-		session.set("gameplay_active", true)
-	var fade := overlay.create_tween()
-	fade.tween_property(overlay, "modulate:a", 0.0, 2.0)
-	await fade.finished
-	overlay.queue_free()
-	var transition_layer := CanvasLayer.new()
-	transition_layer.layer = 21
-	var cover := ColorRect.new()
-	cover.color = Color.BLACK
-	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	transition_layer.add_child(cover)
-	get_tree().root.add_child(transition_layer)
-	var result := get_tree().change_scene_to_packed(ATTIC_SCENE)
-	if result != OK:
-		transition_layer.queue_free()
-		push_error("Could not return to the attic after skipping the letter.")
-		return
-	await get_tree().process_frame
-	var attic := get_tree().current_scene as CanvasItem
-	if attic != null:
-		attic.modulate.a = 0.0
-		var fade_in := create_tween()
-		fade_in.tween_property(attic, "modulate:a", 1.0, 2.0)
-		fade_in.parallel().tween_property(cover, "color:a", 0.0, 2.0)
-		await fade_in.finished
-	transition_layer.queue_free()
 
 
 func _get_pressed_digit(event: InputEventKey) -> String:

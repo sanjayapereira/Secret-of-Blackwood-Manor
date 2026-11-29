@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b6uch0s7vo7ue"]
 
 [ext_resource type="Texture2D" uid="uid://2jd6cdeumee1" path="res://assests/Bloodstained letter.png" id="1_qbvmf"]
+[ext_resource type="Script" path="res://Scripts/letter_read_controller.gd" id="2_letter_controller"]
 
 [node name="LetterRead" type="Node2D" unique_id=1089860448]
+script = ExtResource("2_letter_controller")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1790212200]
 offset_left = 577.0
@@ -11,3 +13,4 @@ offset_right = 1336.0
 offset_bottom = 1037.0
 texture = ExtResource("1_qbvmf")
 expand_mode = 1
+
