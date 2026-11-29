@@ -2,6 +2,8 @@ extends Control
 
 const PIECE_FOLDER = "res://assests/bedroom/puzzle/"
 const POSITIONS_FILE = "res://assests/bedroom/puzzle/piece_positions.json"
+const PHOTO_NARRATION_SCENE: PackedScene = preload("res://Scenes/UI/photo_naration.tscn")
+const LIVING_ROOM_SCENE: PackedScene = preload("res://Rooms/living_room.tscn")
 
 const GRID_WIDTH = 800.0
 const GRID_HEIGHT = 560.0
@@ -22,6 +24,12 @@ var drag_offset = Vector2.ZERO
 var flip_button: Button
 var showing_back = false
 var numbered_grid: Control
+var completion_started := false
+
+
+func _process(_delta: float) -> void:
+	if is_instance_valid(dragging_piece):
+		dragging_piece.global_position = get_global_mouse_position() - drag_offset
 
 
 class PuzzleGrid extends Control:
@@ -109,8 +117,8 @@ func create_flip_button() -> void:
 
 	var canvas = CanvasLayer.new()
 	canvas.name = "FlipButtonLayer"
-	canvas.layer = 10
-	add_child(canvas)
+	canvas.layer = 11
+	get_tree().root.add_child(canvas)
 
 	flip_button = Button.new()
 
@@ -212,7 +220,7 @@ func load_puzzle_pieces() -> void:
 		piece.set_meta("is_placed", false)
 
 		piece.position = scattered_positions[i]
-		piece.z_index = 1
+		piece.z_index = 3
 
 		piece.gui_input.connect(
 			_on_piece_gui_input.bind(piece)
@@ -288,10 +296,77 @@ func check_piece_position(piece: TextureRect) -> void:
 
 
 func on_puzzle_completed() -> void:
+	if completion_started:
+		return
+	completion_started = true
+	if flip_button != null:
+		flip_button.show()
+		flip_button.text = "FLIP PHOTOGRAPH"
+	await get_tree().create_timer(10.0).timeout
+	await _play_photo_narration_sequence()
 
-	print("PUZZLE COMPLETED!")
 
-	flip_button.show()
+func _play_photo_narration_sequence() -> void:
+	# Crossfade from the completed puzzle to the photograph narration.
+	if is_instance_valid(flip_button):
+		flip_button.hide()
+	var narration := PHOTO_NARRATION_SCENE.instantiate() as CanvasItem
+	if narration == null:
+		if is_instance_valid(flip_button):
+			flip_button.get_parent().queue_free()
+		push_error("Could not load the photo narration scene.")
+		return
+	if narration is Node2D:
+		(narration as Node2D).position = Vector2.ZERO
+	if narration is Control:
+		(narration as Control).set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	narration.modulate.a = 0.0
+	var narration_layer := CanvasLayer.new()
+	narration_layer.name = "PhotoNarrationLayer"
+	narration_layer.layer = 20
+	get_tree().root.add_child(narration_layer)
+	narration_layer.add_child(narration)
+	var narration_in := create_tween()
+	narration_in.tween_property(narration, "modulate:a", 1.0, 2.0)
+	narration_in.parallel().tween_property(self, "modulate:a", 0.0, 2.0)
+	await narration_in.finished
+	await get_tree().create_timer(10.0).timeout
+	var narration_out := narration_layer.create_tween()
+	narration_out.tween_property(narration, "modulate:a", 0.0, 2.0)
+	await narration_out.finished
+
+	var transition_layer := CanvasLayer.new()
+	transition_layer.name = "LivingRoomFade"
+	transition_layer.layer = 21
+	get_tree().root.add_child(transition_layer)
+	var overlay: Node = get_meta("transition_overlay", null)
+	if is_instance_valid(overlay):
+		overlay.queue_free()
+	var scene_tree := get_tree()
+	var result := scene_tree.change_scene_to_packed(LIVING_ROOM_SCENE)
+	if result != OK:
+		transition_layer.queue_free()
+		push_error("Could not open the living room after the photo narration.")
+		return
+	await scene_tree.process_frame
+	var living_room := scene_tree.current_scene as CanvasItem
+	if living_room == null:
+		transition_layer.queue_free()
+		return
+	var puzzle_overlay: Node = get_meta("transition_overlay", null)
+	if is_instance_valid(puzzle_overlay):
+		puzzle_overlay.queue_free()
+	var session := scene_tree.root.get_node_or_null("GameSession")
+	if session != null:
+		session.set("gameplay_active", true)
+	living_room.modulate.a = 0.0
+	var room_fade := create_tween()
+	room_fade.tween_property(living_room, "modulate:a", 1.0, 2.0)
+	await room_fade.finished
+	narration_layer.queue_free()
+	transition_layer.queue_free()
+	if is_instance_valid(flip_button.get_parent()):
+		flip_button.get_parent().queue_free()
 
 
 func _on_flip_button_pressed() -> void:

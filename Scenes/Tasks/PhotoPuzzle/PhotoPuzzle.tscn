@@ -78,7 +78,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_xe6vc")
-text = "\"The Blackwoods had another daughter...\""
+text = "\"There was another flower that bloomed.....\"
+"
 label_settings = SubResource("LabelSettings_narwm")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Label" type="Label" parent="PuzzleArea/PhotoBack/Parchment" unique_id=897280495]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 372.0
+offset_right = 65.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 20
+text = "XII"
