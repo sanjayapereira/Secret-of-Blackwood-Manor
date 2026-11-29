@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qwrkres0iq0n"]
 
-[ext_resource type="Texture2D" uid="uid://blsh5s5v24gwx" path="res://assests/radio.png" id="1_gsw8l"]
+[ext_resource type="Texture2D" uid="uid://10ixxqdgpbh8" path="res://assests/radiok.png" id="1_gsw8l"]
 
 [node name="RedioNaration" type="Node2D" unique_id=189735859]
 

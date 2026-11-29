@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b4agm6b1deleh"]
 
 [ext_resource type="Texture2D" uid="uid://j22h0n32qo4m" path="res://assests/photograph (1).png" id="1_k0gxp"]
-[ext_resource type="Texture2D" uid="uid://clwitywkaiiua" path="res://assests/photograph (2).png" id="2_ruajb"]
+[ext_resource type="Texture2D" uid="uid://d6su58jugh1l" path="res://assests/family.png" id="2_ruajb"]
 
 [node name="PhotoNaration" type="Node2D" unique_id=505517129]
 
