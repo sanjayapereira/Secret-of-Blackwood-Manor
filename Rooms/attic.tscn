@@ -15,6 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://dwssp6m3p1ilb" path="res://assests/attic/trunk2.png" id="12_d382i"]
 [ext_resource type="Texture2D" uid="uid://bhpkvpvny3edr" path="res://assests/attic/winodw.png" id="13_a1xey"]
 [ext_resource type="PackedScene" uid="uid://ce3d70ubknbfj" path="res://Scenes/Characters/scene/detective_2d.tscn" id="15_ovn5b"]
+[ext_resource type="Texture2D" uid="uid://cnhp3iubuxmod" path="res://assests/Dialogue Box.png" id="16_0obv4"]
+[ext_resource type="Texture2D" uid="uid://d2u0figasq2g7" path="res://assests/Combination Lock.png" id="17_yty18"]
+[ext_resource type="Script" uid="uid://bkeq2jy2a3go2" path="res://Scripts/attic_locker_interaction.gd" id="18_locker_script"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t8553"]
 texture = ExtResource("1_7few1")
@@ -1213,6 +1216,9 @@ size = Vector2(78, 115.875)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rig1m"]
 size = Vector2(131, 34)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lahfe"]
+radius = 39.812057
+
 [node name="attic" type="Node2D" unique_id=409330105]
 position = Vector2(429, 431)
 
@@ -1280,6 +1286,11 @@ texture = ExtResource("12_d382i")
 position = Vector2(528, -147)
 texture = ExtResource("13_a1xey")
 
+[node name="CombinationLock" type="Sprite2D" parent="window" unique_id=1408447041]
+position = Vector2(-239, 402)
+scale = Vector2(0.08858331, 0.088583335)
+texture = ExtResource("17_yty18")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=302773882]
 position = Vector2(517, 97)
 zoom = Vector2(1.47, 1.47)
@@ -1328,3 +1339,41 @@ shape = SubResource("RectangleShape2D_lf5uc")
 [node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" unique_id=824014444]
 position = Vector2(374.5, 22)
 shape = SubResource("RectangleShape2D_rig1m")
+
+[node name="hint" type="TextureRect" parent="." unique_id=1442816981]
+visible = false
+offset_left = 398.0
+offset_top = 222.0
+offset_right = 1136.4617
+offset_bottom = 462.0
+texture = ExtResource("16_0obv4")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="hint" unique_id=1139143467]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 81.0
+offset_right = 723.0
+offset_bottom = 194.0
+theme_override_font_sizes/font_size = 18
+text = "This locker seems to be used quite often...
+
+Wait... \"Most precious date of hers...\" Is that a clue? Then the PIN
+must be a date. But which date could it be...?"
+
+[node name="locker" type="Area2D" parent="." unique_id=2028231313]
+position = Vector2(398, 222)
+script = ExtResource("18_locker_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="locker" unique_id=1119878701]
+position = Vector2(-81, 29)
+shape = SubResource("CircleShape2D_lahfe")
+
+[node name="Label" type="Label" parent="locker" unique_id=742781417]
+visible = false
+offset_left = -210.0
+offset_top = -12.0
+offset_right = -129.0
+offset_bottom = 19.0
+theme_override_font_sizes/font_size = 22
+text = "Press E "
