@@ -285,8 +285,6 @@ script = ExtResource("82_locker_controller")
 position = Vector2(996, 259)
 scale = Vector2(2.557, 2.557)
 sprite_frames = SubResource("SpriteFrames_p2aoe")
-frame = 65
-frame_progress = 1.0
 
 [node name="CombinationLockAudio" type="AudioStreamPlayer" parent="." unique_id=1419173111]
 stream = ExtResource("83_lock_audio")
